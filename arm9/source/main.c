@@ -209,34 +209,34 @@ bool save_dump(const char* path, const char* description, u8* buffer, u32 size) 
 		return true;
 	} else {
 
-		printf("How do you wish to\n dump the %s?\nA: To Memory\nSELECT:To Emulated GBA ROM\nSTART:To GBA Cartridge's Save\n", description);
+		// printf("How do you wish to\n dump the %s?\nA: To Memory\nSELECT:To Emulated GBA ROM\nSTART:To GBA Cartridge's Save\n", description);
 
-		int choice = -1;
-		do {
-			swiWaitForVBlank();
-			scanKeys();
-			u32 keys = keysDown();
-			if(keys & KEY_A)
-				choice = IS_NITRO_CHOICE_MEMORY;
-			else if(keys & KEY_START)
-				choice = IS_NITRO_CHOICE_GBA_SAVE;
-			else if(keys & KEY_SELECT)
-				choice = IS_NITRO_CHOICE_GBA_ROM;
-		} while(choice == -1);
+		// int choice = -1;
+		// do {
+		// 	swiWaitForVBlank();
+		// 	scanKeys();
+		// 	u32 keys = keysDown();
+		// 	if(keys & KEY_A)
+		// 		choice = IS_NITRO_CHOICE_MEMORY;
+		// 	else if(keys & KEY_START)
+		// 		choice = IS_NITRO_CHOICE_GBA_SAVE;
+		// 	else if(keys & KEY_SELECT)
+		// 		choice = IS_NITRO_CHOICE_GBA_ROM;
+		// } while(choice == -1);
 
-		switch(choice) {
-			case IS_NITRO_CHOICE_MEMORY:
-				is_nitro_save_dump_to_in_memory_buffer(buffer, size);
-				break;
-			case IS_NITRO_CHOICE_GBA_ROM:
+		// switch(choice) {
+		// 	case IS_NITRO_CHOICE_MEMORY:
+		// 		is_nitro_save_dump_to_in_memory_buffer(buffer, size);
+		// 		break;
+		// 	case IS_NITRO_CHOICE_GBA_ROM:
 				is_nitro_save_dump_to_gba_emulated_rom(buffer, size);
-				break;
-			case IS_NITRO_CHOICE_GBA_SAVE:
-				is_nitro_save_dump_to_gba_save_cartridge(buffer, size);
-				break;
-			default:
-				break;
-		}
+		// 		break;
+		// 	case IS_NITRO_CHOICE_GBA_SAVE:
+		// 		is_nitro_save_dump_to_gba_save_cartridge(buffer, size);
+		// 		break;
+		// 	default:
+		// 		break;
+		// }
 		return true;
 	}
 }
@@ -353,26 +353,27 @@ int dump_all(void) {
 	}
 	printf("\n\n");
 
-	memset(buffer, 0, BUFFER_SIZE);
-	dump_arm7(buffer, 0x4000);
-	memcpy(filename+16, "biosnds7.rom", 12);
-	if(!save_dump(filename, "BIOS NDS7", buffer, 0x4000)) {
-		rc = -2;
-		goto end;
-	}
-	printf("\n\n");
+	// memset(buffer, 0, BUFFER_SIZE);
+	// dump_arm7(buffer, 0x4000);
+	// memcpy(filename+16, "biosnds7.rom", 12);
+	// if(!save_dump(filename, "BIOS NDS7", buffer, 0x4000)) {
+	// 	rc = -2;
+	// 	goto end;
+	// }
+	// printf("\n\n");
 
-	memset(buffer, 0, BUFFER_SIZE);
-	dump_arm9(buffer, 0x1000);
-	memcpy(filename+16, "biosnds9.rom", 12);
-	if(!save_dump(filename, "BIOS NDS9", buffer, 0x1000)) {
-		rc = -3;
-		goto end;
-	}
-	printf("\n\n");
+	// memset(buffer, 0, BUFFER_SIZE);
+	// dump_arm9(buffer, 0x1000);
+	// memcpy(filename+16, "biosnds9.rom", 12);
+	// if(!save_dump(filename, "BIOS NDS9", buffer, 0x1000)) {
+	// 	rc = -3;
+	// 	goto end;
+	// }
+	// printf("\n\n");
 
-	memset(filename+15, 0, sizeof(filename)-15);
-	printf("Done! Files saved to\n%s\n\n", filename);
+	// memset(filename+15, 0, sizeof(filename)-15);
+	// printf("Done! Files saved to\n%s\n\n", filename);
+	printf("Done!\n\n");
 
 end:
 	free(buffer);
@@ -396,25 +397,25 @@ int main(int argc, char **argv)
 	printf(" NDS B+F dumper 1.5.0\n");
 	printf("=------------------=\n");
 
-	if(!fatInitDefault()) {
-		printf("FAT init fail!\n\n");
-		printf("If this is an IS-NITRO\n");
-		printf("development unit this is\n");
-		printf("expected.\n\n");
-		printf("Please press the A button to\n");
-		printf("continue as a dev-kit.\n");
-		printf("Otherwise press start to exit.\n\n");
+	// if(!fatInitDefault()) {
+	// 	printf("FAT init fail!\n\n");
+	// 	printf("If this is an IS-NITRO\n");
+	// 	printf("development unit this is\n");
+	// 	printf("expected.\n\n");
+	// 	printf("Please press the A button to\n");
+	// 	printf("continue as a dev-kit.\n");
+	// 	printf("Otherwise press start to exit.\n\n");
 
-		while(true) {
-			swiWaitForVBlank();
-			scanKeys();
-			if(keysDown() & KEY_START) return 0;
-			if(keysDown() & KEY_A) {
+	// 	while(true) {
+	// 		swiWaitForVBlank();
+	// 		scanKeys();
+	// 		if(keysDown() & KEY_START) return 0;
+	// 		if(keysDown() & KEY_A) {
 				isNitroUnit = true;
-				break;
-			}
-		}
-	}
+	// 			break;
+	// 		}
+	// 	}
+	// }
 
 	if(isDSiMode()) {
 		printf("This app only runs in DS-mode.\n");
